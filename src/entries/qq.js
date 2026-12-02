@@ -5,9 +5,9 @@ const { createSinglePlugin } = require('../plugins/createSinglePlugin');
 
 module.exports = createSinglePlugin(qq, {
   platform: 'QQ音乐',
-  version: '1.0.0',
+  version: '1.0.1',
   author: 'MusicFree Multi-Platform',
-  srcUrl: 'https://raw.githubusercontent.com/LHCstat/abc/main/dist/qq.js',
+  srcUrl: 'https://fastly.jsdelivr.net/gh/LHCstat/abc@main/dist/qq.js',
   description: 'QQ音乐官方公开接口插件，支持搜索、免费音源播放、歌词、专辑与歌单导入。',
   supportedSearchType: ['music', 'album', 'playlist'],
   userVariables: [

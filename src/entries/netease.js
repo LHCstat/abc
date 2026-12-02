@@ -5,9 +5,9 @@ const { createSinglePlugin } = require('../plugins/createSinglePlugin');
 
 module.exports = createSinglePlugin(netease, {
   platform: '网易云音乐',
-  version: '1.0.0',
+  version: '1.0.1',
   author: 'MusicFree Multi-Platform',
-  srcUrl: 'https://raw.githubusercontent.com/LHCstat/abc/main/dist/netease.js',
+  srcUrl: 'https://fastly.jsdelivr.net/gh/LHCstat/abc@main/dist/netease.js',
   description: '网易云音乐官方公开接口插件，支持搜索、免费音源播放、歌词、榜单、歌手专辑与歌单导入。',
   supportedSearchType: ['music', 'album', 'artist', 'playlist'],
   userVariables: [

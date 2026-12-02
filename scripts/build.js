@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const esbuild = require('esbuild');
+const ts = require('typescript');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -18,11 +19,14 @@ const MUSICFREE_EXTERNALS = [
   'webdav',
 ];
 
+const BASE_URL = 'https://fastly.jsdelivr.net/gh/LHCstat/abc@main';
+const VERSION = '1.0.1';
+
 const TARGETS = [
-  { name: '多平台聚合音乐', entry: 'src/entries/plugin.js', out: 'dist/plugin.js', version: '1.0.0' },
-  { name: 'QQ音乐', entry: 'src/entries/qq.js', out: 'dist/qq.js', version: '1.0.0' },
-  { name: '酷狗音乐', entry: 'src/entries/kugou.js', out: 'dist/kugou.js', version: '1.0.0' },
-  { name: '网易云音乐', entry: 'src/entries/netease.js', out: 'dist/netease.js', version: '1.0.0' },
+  { name: '多平台聚合音乐', entry: 'src/entries/plugin.js', out: 'dist/plugin.js', version: VERSION },
+  { name: 'QQ音乐', entry: 'src/entries/qq.js', out: 'dist/qq.js', version: VERSION },
+  { name: '酷狗音乐', entry: 'src/entries/kugou.js', out: 'dist/kugou.js', version: VERSION },
+  { name: '网易云音乐', entry: 'src/entries/netease.js', out: 'dist/netease.js', version: VERSION },
 ];
 
 async function build() {
@@ -31,10 +35,10 @@ async function build() {
   }
 
   for (const t of TARGETS) {
-    await esbuild.build({
+    const result = await esbuild.build({
       entryPoints: [path.join(ROOT, t.entry)],
-      outfile: path.join(ROOT, t.out),
       bundle: true,
+      write: false,
       platform: 'neutral',
       format: 'cjs',
       target: ['es2018'],
@@ -43,10 +47,24 @@ async function build() {
       sourcemap: false,
       mainFields: ['main', 'module'],
     });
-    console.log(`Built ${t.out}`);
+
+    const bundledCode = result.outputFiles[0].text;
+    const transpiled = ts.transpileModule(bundledCode, {
+      compilerOptions: {
+        target: ts.ScriptTarget.ES5,
+        module: ts.ModuleKind.CommonJS,
+        allowJs: true,
+        downlevelIteration: true,
+        removeComments: true,
+        importHelpers: false,
+        noEmitHelpers: false,
+      },
+    });
+
+    fs.writeFileSync(path.join(ROOT, t.out), transpiled.outputText, 'utf-8');
+    console.log(`Built ES5 ${t.out} (${(transpiled.outputText.length / 1024).toFixed(1)} KB)`);
   }
 
-  const BASE_URL = 'https://raw.githubusercontent.com/LHCstat/abc/main';
   const pluginsJson = {
     desc: 'MusicFree 多平台聚合与独立音乐插件（QQ音乐、酷狗音乐、网易云音乐）',
     plugins: TARGETS.map((t) => ({

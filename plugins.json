@@ -3,23 +3,23 @@
   "plugins": [
     {
       "name": "多平台聚合音乐",
-      "url": "https://raw.githubusercontent.com/LHCstat/abc/main/dist/plugin.js",
-      "version": "1.0.0"
+      "url": "https://fastly.jsdelivr.net/gh/LHCstat/abc@main/dist/plugin.js",
+      "version": "1.0.1"
     },
     {
       "name": "QQ音乐",
-      "url": "https://raw.githubusercontent.com/LHCstat/abc/main/dist/qq.js",
-      "version": "1.0.0"
+      "url": "https://fastly.jsdelivr.net/gh/LHCstat/abc@main/dist/qq.js",
+      "version": "1.0.1"
     },
     {
       "name": "酷狗音乐",
-      "url": "https://raw.githubusercontent.com/LHCstat/abc/main/dist/kugou.js",
-      "version": "1.0.0"
+      "url": "https://fastly.jsdelivr.net/gh/LHCstat/abc@main/dist/kugou.js",
+      "version": "1.0.1"
     },
     {
       "name": "网易云音乐",
-      "url": "https://raw.githubusercontent.com/LHCstat/abc/main/dist/netease.js",
-      "version": "1.0.0"
+      "url": "https://fastly.jsdelivr.net/gh/LHCstat/abc@main/dist/netease.js",
+      "version": "1.0.1"
     }
   ]
 }
